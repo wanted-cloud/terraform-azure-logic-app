@@ -1,9 +1,20 @@
 /*
- * # wanted-cloud/terraform-module-template
+ * # wanted-cloud/terraform-azure-logic-app
  * 
- * This repository represents a template for a Terraform building block module as we think it should be done, so it's for sure opinionated but in our eyes simple and powerful. Feel free to use or contribute.
+ * Terraform building block module helping you manage Azure Logic Application.
  */
 
-/*
- * Here is perfect place for you main resource which should be created by this module. Use "this" as name for the main resource and its dependencies.
- */
+resource "azurerm_logic_app_standard" "this" {
+  name     = var.name
+  location = var.location != "" ? var.location : data.azurerm_resource_group.this.location
+
+  resource_group_name        = data.azurerm_resource_group.this.name
+  app_service_plan_id        = data.azurerm_app_service_plan.this.id
+  storage_account_name       = data.azurerm_storage_account.this.name
+  storage_account_access_key = data.azurerm_storage_account.this.primary_access_key
+
+  app_settings = {
+    "FUNCTIONS_WORKER_RUNTIME"     = "node"
+    "WEBSITE_NODE_DEFAULT_VERSION" = "~18"
+  }
+}
