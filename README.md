@@ -19,13 +19,13 @@ The following requirements are needed by this module:
 
 - <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) (>= 1.9)
 
-- <a name="requirement_azurerm"></a> [azurerm](#requirement\_azurerm) (>=4.20.0)
+- <a name="requirement_azurerm"></a> [azurerm](#requirement\_azurerm) (5.7.0)
 
 ## Providers
 
 The following providers are used by this module:
 
-- <a name="provider_azurerm"></a> [azurerm](#provider\_azurerm) (>=4.20.0)
+- <a name="provider_azurerm"></a> [azurerm](#provider\_azurerm) (5.7.0)
 
 ## Required Inputs
 
@@ -123,7 +123,7 @@ Description: List of user assigned identity IDs for the Azure service plan.
 
 Type: `list(string)`
 
-Default: `""`
+Default: `[]`
 
 ## Outputs
 
@@ -133,9 +133,10 @@ No outputs.
 
 The following resources are used by this module:
 
-- [azurerm_logic_app_standard.this](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/logic_app_standard) (resource)
-- [azurerm_service_plan.this](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/data-sources/service_plan) (data source)
-- [azurerm_storage_account.this](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/data-sources/storage_account) (data source)
+- [azurerm_logic_app_standard.this](https://registry.terraform.io/providers/hashicorp/azurerm/5.7.0/docs/resources/logic_app_standard) (resource)
+- [azurerm_resource_group.this](https://registry.terraform.io/providers/hashicorp/azurerm/5.7.0/docs/data-sources/resource_group) (data source)
+- [azurerm_service_plan.this](https://registry.terraform.io/providers/hashicorp/azurerm/5.7.0/docs/data-sources/service_plan) (data source)
+- [azurerm_storage_account.this](https://registry.terraform.io/providers/hashicorp/azurerm/5.7.0/docs/data-sources/storage_account) (data source)
 
 ## Usage
 
