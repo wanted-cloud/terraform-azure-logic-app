@@ -9,7 +9,7 @@ resource "azurerm_logic_app_standard" "this" {
   location = var.location != "" ? var.location : data.azurerm_resource_group.this.location
 
   resource_group_name        = data.azurerm_resource_group.this.name
-  app_service_plan_id        = data.azurerm_app_service_plan.this.id
+  app_service_plan_id        = data.azurerm_service_plan.this.id
   storage_account_name       = data.azurerm_storage_account.this.name
   storage_account_access_key = data.azurerm_storage_account.this.primary_access_key
 
